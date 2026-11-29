@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ziarno na Moście – kawiarnia we Wrocławiu</title>
+<meta name="description" content="Kawiarnia specialty przy Ostrowie Tumskim. Śniadania, ciasta, rezerwacja stolika online.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="Ziarno na Moście – start">
+      <svg viewBox="0 0 32 32" width="28" height="28" aria-hidden="true"><ellipse cx="16" cy="16" rx="9" ry="13" transform="rotate(25 16 16)" fill="currentColor"/><path d="M11 6c6 6 4 14 10 20" stroke="var(--cream)" stroke-width="2" fill="none"/></svg>
+      Ziarno na Moście
+    </a>
+    <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span></button>
+    <nav id="links" class="links">
+      <a href="#menu">Menu</a>
+      <a href="#rezerwacja">Rezerwacja</a>
+      <a href="#moja">Moja rezerwacja</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap hero-in">
+      <div>
+        <p class="status" id="openStatus">&nbsp;</p>
+        <h1>Kawa, która łączy brzegi.</h1>
+        <p class="lead">Kawiarnia specialty dwa kroki od Mostu Tumskiego. Palimy ziarna we Wrocławiu, pieczemy codziennie rano, a stolik zarezerwujesz w minutę.</p>
+        <div class="cta">
+          <a class="btn" href="#rezerwacja">Zarezerwuj stolik</a>
+          <a class="btn btn-ghost" href="#menu">Zobacz menu</a>
+        </div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 300 260">
+          <ellipse cx="150" cy="232" rx="120" ry="16" fill="#00000014"/>
+          <path d="M60 110h160v40c0 52-36 84-80 84s-80-32-80-84z" fill="var(--brown)"/>
+          <path d="M220 124c34 0 40 46 2 54" stroke="var(--brown)" stroke-width="14" fill="none" stroke-linecap="round"/>
+          <ellipse cx="140" cy="110" rx="80" ry="16" fill="#5a3825"/>
+          <ellipse cx="140" cy="110" rx="62" ry="10" fill="#c89b6d"/>
+          <path d="M126 106c8-6 20-6 28 0-8 6-20 6-28 0z" fill="#f3e3cf"/>
+          <g class="steam" stroke="var(--brown)" stroke-width="5" fill="none" stroke-linecap="round" opacity=".45">
+            <path d="M112 84c-12-14 12-22 0-38"/><path d="M142 78c-12-14 12-22 0-38"/><path d="M172 84c-12-14 12-22 0-38"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="features wrap">
+    <div><b>Ziarna z Wrocławia</b><span>Współpracujemy z lokalną palarnią. Co tydzień nowa kawa przelewowa.</span></div>
+    <div><b>Pieczemy na miejscu</b><span>Sernik, cynamonki i chleb na zakwasie prosto z naszego pieca.</span></div>
+    <div><b>Roślinnie i bez glutenu</b><span>Każda pozycja w menu ma opis alergenów i oznaczenia diet.</span></div>
+  </section>
+
+  <section id="menu" class="section">
+    <div class="wrap">
+      <h2>Menu</h2>
+      <div class="menu-tools">
+        <div class="tabs" id="catTabs" role="tablist" aria-label="Kategorie"></div>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Szukaj, np. sernik" aria-label="Szukaj w menu">
+          <div class="chips" id="tagChips">
+            <button type="button" data-tag="vegan" aria-pressed="false">🌱 Vegan</button>
+            <button type="button" data-tag="bez glutenu" aria-pressed="false">Bez glutenu</button>
+            <button type="button" data-tag="nowość" aria-pressed="false">✨ Nowość</button>
+          </div>
+        </div>
+      </div>
+      <div id="menuGrid" class="menu-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <section id="rezerwacja" class="section section-alt">
+    <div class="wrap two">
+      <div>
+        <h2>Zarezerwuj stolik</h2>
+        <p>Wizyta trwa do 90 minut. Wybierz dzień i liczbę osób, a pokażemy wolne godziny. Dla grup powyżej 8 osób zadzwoń do nas.</p>
+        <ol class="steps"><li>Dzień i liczba osób</li><li>Godzina</li><li>Twoje dane</li></ol>
+      </div>
+      <div class="card">
+        <form id="bookForm" novalidate>
+          <div class="row">
+            <label>Dzień<input type="date" id="day" name="day" required></label>
+            <label>Liczba osób
+              <select id="guests" name="guests">
+                <option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option>
+              </select>
+            </label>
+          </div>
+          <p class="label">Godzina</p>
+          <div id="slots" class="slots" role="radiogroup" aria-label="Wolne godziny"></div>
+          <div id="details" hidden>
+            <div class="row">
+              <label>Imię i nazwisko<input name="name" required minlength="2" maxlength="80" autocomplete="name"></label>
+              <label>Telefon <small>(opcjonalnie)</small><input name="phone" type="tel" maxlength="30" autocomplete="tel"></label>
+            </div>
+            <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
+            <label>Uwagi <small>(opcjonalnie)</small><textarea name="note" maxlength="300" rows="2" placeholder="np. krzesełko dla dziecka"></textarea></label>
+            <button class="btn btn-block" id="bookBtn">Rezerwuję</button>
+          </div>
+          <p id="bookMsg" class="msg" role="status"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="moja" class="section">
+    <div class="wrap two">
+      <div>
+        <h2>Moja rezerwacja</h2>
+        <p>Podaj kod z potwierdzenia i e-mail, żeby sprawdzić lub odwołać rezerwację.</p>
+      </div>
+      <div class="card">
+        <form id="findForm" novalidate>
+          <div class="row">
+            <label>Kod<input name="code" required minlength="6" maxlength="6" placeholder="np. 4F9A1C" autocapitalize="characters"></label>
+            <label>E-mail<input name="email" type="email" required></label>
+          </div>
+          <button class="btn btn-ghost btn-block">Sprawdź</button>
+          <div id="found" class="msg" role="status"></div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" class="section section-alt">
+    <div class="wrap two">
+      <div>
+        <h2>Kontakt i godziny</h2>
+        <p class="addr">Okolice Mostu Tumskiego, Wrocław</p>
+        <table class="hours" id="hours"></table>
+      </div>
+      <iframe class="map" title="Mapa: okolice Mostu Tumskiego we Wrocławiu" loading="lazy"
+        src="https://www.openstreetmap.org/export/embed.html?bbox=17.0400%2C51.1100%2C17.0560%2C51.1170&amp;layer=mapnik&amp;marker=51.1140%2C17.0464"></iframe>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <p><b>Ziarno na Moście</b> to fikcyjna kawiarnia: projekt portfolio Oleksandra Andreichenko. Rezerwacje są zapisywane w bazie demonstracyjnej.</p>
+    <p><a href="/docs">Dokumentacja API</a> · <a href="https://github.com/nezikl481-lab">GitHub</a></p>
+  </div>
+</footer>
+
+<script src="js/app.js"></script>
+</body>
+</html>
