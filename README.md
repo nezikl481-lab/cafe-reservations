@@ -1,5 +1,9 @@
 # Ziarno na Moście – café website with table reservations
 
+**Live:** https://ziarno-na-moscie.onrender.com
+
+_Free hosting on Render: after a pause the first request can take ~30 seconds while the server wakes up._
+
 Full-stack website for a **fictional** specialty café in Wrocław: an interactive menu and **online table booking**.
 
 **Frontend:** HTML, CSS, vanilla JavaScript · **Backend:** Python, FastAPI, SQLModel, SQLite
