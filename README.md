@@ -18,9 +18,19 @@ Full-stack website for a **fictional** specialty café in Wrocław: an interacti
   - if two people book the last table at the same time, the second one gets `409 Conflict` and a fresh list of slots
 - **Manage a reservation** with a 6-character code + e-mail: check or cancel
 - **"Open now" badge** and opening hours table, calculated from the API
-- Staff endpoint with today's reservations (token in `X-Admin-Token`)
+- **Photos** for every menu item, a full-screen hero and a gallery (free photos from Pexels)
+- **Staff panel** (`/admin.html`, token in `X-Admin-Token`):
+  - day plan as a **timeline** per table, guest status: confirmed / arrived / no-show / cancelled
+  - **statistics**: occupancy for the next 14 days, most popular hours, no-show rate
+  - **menu management**: change prices, hide sold-out items
+- **Privacy (GDPR / RODO)**:
+  - a booking needs **consent** (`consent: true`, otherwise `422`), with a privacy policy page
+  - **storage limitation**: personal data is anonymized 30 days after the visit (on every start and from the staff panel)
+  - **right to erasure**: the guest deletes the reservation and all data with code + e-mail
+  - **rate limits**: 5 bookings per 10 minutes and 20 code lookups per minute per IP (`429`)
+  - security headers (`X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`)
 - Responsive layout, mobile menu, accessible forms (labels, `aria-*`, keyboard focus)
-- 11 automated tests (pytest)
+- 18 automated tests (pytest)
 
 ## API
 
@@ -33,7 +43,12 @@ Full-stack website for a **fictional** specialty café in Wrocław: an interacti
 | POST | `/api/reservations` | book a table |
 | GET | `/api/reservations/{code}?email=` | find a reservation |
 | POST | `/api/reservations/{code}/cancel?email=` | cancel |
+| DELETE | `/api/reservations/{code}?email=` | delete my reservation and data |
 | GET | `/api/admin/reservations?day=` | 🔒 reservations for a day |
+| PATCH | `/api/admin/reservations/{code}` | 🔒 set status (arrived, no_show…) |
+| GET | `/api/admin/stats?days=14` | 🔒 occupancy, popular hours, no-shows |
+| GET / PATCH | `/api/admin/menu`, `/api/admin/menu/{id}` | 🔒 all items / change price or availability |
+| POST | `/api/admin/privacy/anonymize` | 🔒 run the 30-day clean-up now |
 
 Interactive docs: `/docs`.
 

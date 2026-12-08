@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Panel obsługi – Ziarno na Moście</title>
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin">
+<header class="nav"><div class="wrap nav-in"><a class="logo" href="./">← Ziarno na Moście</a><span class="muted">Panel obsługi</span></div></header>
+
+<main class="wrap">
+  <section id="login" class="card login">
+    <h1>Panel obsługi</h1>
+    <p class="muted">Wpisz token administratora. Token jest przechowywany tylko w tej karcie przeglądarki.</p>
+    <form id="loginForm"><input id="token" type="password" placeholder="Token" required autocomplete="current-password"><button class="btn">Zaloguj</button></form>
+    <p id="loginMsg" class="msg"></p>
+  </section>
+
+  <div id="panel" hidden>
+    <nav class="admin-tabs" role="tablist">
+      <button type="button" data-tab="plan" aria-selected="true">📅 Plan dnia</button>
+      <button type="button" data-tab="stats" aria-selected="false">📊 Statystyki</button>
+      <button type="button" data-tab="menu" aria-selected="false">🍰 Menu</button>
+      <button type="button" class="logout" id="logout">Wyloguj</button>
+    </nav>
+
+    <section data-pane="plan">
+      <div class="bar"><input type="date" id="planDay"><span id="planSummary" class="muted"></span></div>
+      <div id="timeline" class="timeline"></div>
+      <div id="planList" class="plan-list"></div>
+    </section>
+
+    <section data-pane="stats" hidden>
+      <div id="kpis" class="kpis"></div>
+      <h3>Obłożenie na najbliższe 14 dni</h3>
+      <div id="bars" class="bars"></div>
+      <h3>Najpopularniejsze godziny</h3>
+      <div id="hoursChart" class="bars small"></div>
+      <p><button type="button" class="btn btn-ghost" id="anonBtn">Uruchom anonimizację starych danych (RODO)</button> <span id="anonMsg" class="muted"></span></p>
+    </section>
+
+    <section data-pane="menu" hidden>
+      <p class="muted">Zmień cenę (Enter zapisuje) albo ukryj pozycję, np. gdy skończy się ciasto.</p>
+      <div id="menuAdmin" class="menu-admin"></div>
+    </section>
+  </div>
+</main>
+<script src="js/admin.js"></script>
+</body>
+</html>

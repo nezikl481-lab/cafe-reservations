@@ -16,7 +16,7 @@ async function api(path, options = {}) {
     ...options,
     headers: options.body ? { "Content-Type": "application/json" } : undefined,
   });
-  const data = await res.json().catch(() => null);
+  const data = res.status === 204 ? null : await res.json().catch(() => null);
   if (!res.ok) {
     // FastAPI: detail is a string for HTTPException, a list for validation errors
     const detail = data?.detail;
@@ -78,11 +78,14 @@ async function loadMenu() {
     grid.innerHTML = items.length
       ? items.map(item => `
         <article class="item">
-          <header><h3>${esc(item.name)}</h3><span class="price">${pln(item.price)}</span></header>
-          <p>${esc(item.description)}</p>
-          <div class="badges">
-            ${item.tags.map(t => `<span class="badge diet">${esc(t)}</span>`).join("")}
-            ${item.allergens.length ? `<span class="badge" title="Alergeny">⚠ ${esc(item.allergens.join(", "))}</span>` : ""}
+          <div class="ph"><img loading="lazy" src="${esc(item.image_url)}" alt="${esc(item.name)}"></div>
+          <div class="body">
+            <header><h3>${esc(item.name)}</h3><span class="price">${pln(item.price)}</span></header>
+            <p>${esc(item.description)}</p>
+            <div class="badges">
+              ${item.tags.map(t => `<span class="badge diet">${esc(t)}</span>`).join("")}
+              ${item.allergens.length ? `<span class="badge" title="Alergeny">⚠ ${esc(item.allergens.join(", "))}</span>` : ""}
+            </div>
           </div>
         </article>`).join("")
       : `<p class="empty">Nic nie znaleźliśmy. Zmień filtry.</p>`;
@@ -169,6 +172,7 @@ bookForm.addEventListener("submit", async e => {
     email: form.get("email").trim(),
     phone: form.get("phone").trim() || null,
     note: form.get("note").trim() || null,
+    consent: form.get("consent") === "on",   // the API refuses a booking without consent (422)
   };
   const btn = $("#bookBtn");
   btn.disabled = true;
@@ -188,6 +192,7 @@ bookForm.addEventListener("submit", async e => {
     bookMsg.className = "msg err";
     bookMsg.textContent = err.message;
     if (err.message.includes("No free table")) loadSlots(); // someone was faster, refresh the list
+    if (err.message.includes("consent")) bookMsg.textContent = "Zaznacz zgodę na przetwarzanie danych.";
   } finally {
     btn.disabled = false;
   }
@@ -201,7 +206,21 @@ function showReservation(r, code, email) {
   found.innerHTML = r.cancelled
     ? `<div class="ok-box">Rezerwacja <b>${r.code}</b> na ${niceDate(r.day)}, ${r.start.slice(0, 5)} jest <b>odwołana</b>.</div>`
     : `<div class="ok-box"><p><b>${esc(r.name)}</b>, ${niceDate(r.day)},${r.start.slice(0, 5)}–${r.end.slice(0, 5)}, ${r.guests} os., stolik ${esc(r.table)}.</p>
-       <button type="button" class="btn btn-ghost" id="cancelBtn">Odwołaj rezerwację</button></div>`;
+       <div class="actions"><button type="button" class="btn btn-ghost" id="cancelBtn">Odwołaj rezerwację</button>
+       <button type="button" class="btn btn-danger" id="deleteBtn">Usuń moje dane</button></div></div>`;
+  // right to erasure: removes the reservation and all personal data from the database
+  $("#deleteBtn")?.addEventListener("click", async () => {
+    if (!confirm("Usunąć rezerwację i wszystkie Twoje dane? Tej operacji nie można cofnąć.")) return;
+    try {
+      await api(`/api/reservations/${encodeURIComponent(code)}?${new URLSearchParams({ email })}`, { method: "DELETE" });
+      found.className = "msg";
+      found.innerHTML = `<div class="ok-box">Twoje dane zostały usunięte.</div>`;
+      loadSlots();
+    } catch (err) {
+      found.className = "msg err";
+      found.textContent = err.message;
+    }
+  });
   $("#cancelBtn")?.addEventListener("click", async () => {
     if (!confirm("Na pewno odwołać rezerwację?")) return;
     try {

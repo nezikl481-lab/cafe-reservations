@@ -21,6 +21,7 @@
     <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span></button>
     <nav id="links" class="links">
       <a href="#menu">Menu</a>
+      <a href="#galeria">Galeria</a>
       <a href="#rezerwacja">Rezerwacja</a>
       <a href="#moja">Moja rezerwacja</a>
       <a href="#kontakt">Kontakt</a>
@@ -30,40 +31,27 @@
 
 <main id="top">
   <section class="hero">
+    <img class="hero-bg" src="https://images.pexels.com/photos/20418284/pexels-photo-20418284.jpeg?auto=compress&cs=tinysrgb&w=1920" alt="" fetchpriority="high">
     <div class="wrap hero-in">
-      <div>
-        <p class="status" id="openStatus">&nbsp;</p>
-        <h1>Kawa, która łączy brzegi.</h1>
-        <p class="lead">Kawiarnia specialty dwa kroki od Mostu Tumskiego. Palimy ziarna we Wrocławiu, pieczemy codziennie rano, a stolik zarezerwujesz w minutę.</p>
-        <div class="cta">
-          <a class="btn" href="#rezerwacja">Zarezerwuj stolik</a>
-          <a class="btn btn-ghost" href="#menu">Zobacz menu</a>
-        </div>
-      </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 300 260">
-          <ellipse cx="150" cy="232" rx="120" ry="16" fill="#00000014"/>
-          <path d="M60 110h160v40c0 52-36 84-80 84s-80-32-80-84z" fill="var(--brown)"/>
-          <path d="M220 124c34 0 40 46 2 54" stroke="var(--brown)" stroke-width="14" fill="none" stroke-linecap="round"/>
-          <ellipse cx="140" cy="110" rx="80" ry="16" fill="#5a3825"/>
-          <ellipse cx="140" cy="110" rx="62" ry="10" fill="#c89b6d"/>
-          <path d="M126 106c8-6 20-6 28 0-8 6-20 6-28 0z" fill="#f3e3cf"/>
-          <g class="steam" stroke="var(--brown)" stroke-width="5" fill="none" stroke-linecap="round" opacity=".45">
-            <path d="M112 84c-12-14 12-22 0-38"/><path d="M142 78c-12-14 12-22 0-38"/><path d="M172 84c-12-14 12-22 0-38"/>
-          </g>
-        </svg>
+      <p class="status" id="openStatus">&nbsp;</p>
+      <h1>Kawa, która łączy brzegi.</h1>
+      <p class="lead">Kawiarnia specialty dwa kroki od Mostu Tumskiego. Palimy ziarna we Wrocławiu, pieczemy codziennie rano, a stolik zarezerwujesz w minutę.</p>
+      <div class="cta">
+        <a class="btn btn-light" href="#rezerwacja">Zarezerwuj stolik</a>
+        <a class="btn btn-outline-light" href="#menu">Zobacz menu</a>
       </div>
     </div>
   </section>
 
   <section class="features wrap">
-    <div><b>Ziarna z Wrocławia</b><span>Współpracujemy z lokalną palarnią. Co tydzień nowa kawa przelewowa.</span></div>
-    <div><b>Pieczemy na miejscu</b><span>Sernik, cynamonki i chleb na zakwasie prosto z naszego pieca.</span></div>
-    <div><b>Roślinnie i bez glutenu</b><span>Każda pozycja w menu ma opis alergenów i oznaczenia diet.</span></div>
+    <div><span class="ico">☕</span><b>Ziarna z Wrocławia</b><span>Współpracujemy z lokalną palarnią. Co tydzień nowa kawa przelewowa.</span></div>
+    <div><span class="ico">🥐</span><b>Pieczemy na miejscu</b><span>Sernik, cynamonki i chleb na zakwasie prosto z naszego pieca.</span></div>
+    <div><span class="ico">🌱</span><b>Roślinnie i bez glutenu</b><span>Każda pozycja w menu ma opis alergenów i oznaczenia diet.</span></div>
   </section>
 
   <section id="menu" class="section">
     <div class="wrap">
+      <p class="kicker">Karta</p>
       <h2>Menu</h2>
       <div class="menu-tools">
         <div class="tabs" id="catTabs" role="tablist" aria-label="Kategorie"></div>
@@ -80,12 +68,28 @@
     </div>
   </section>
 
-  <section id="rezerwacja" class="section section-alt">
+  <section id="galeria" class="section section-alt">
+    <div class="wrap">
+      <p class="kicker">Wnętrze</p>
+      <h2>Zajrzyj do nas</h2>
+      <div class="gallery">
+        <figure class="g-big"><img loading="lazy" src="https://images.pexels.com/photos/28947779/pexels-photo-28947779.jpeg?auto=compress&cs=tinysrgb&w=1200" alt="Przytulne wnętrze kawiarni wieczorem"></figure>
+        <figure><img loading="lazy" src="https://images.pexels.com/photos/8936947/pexels-photo-8936947.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Barista przy ekspresie"></figure>
+        <figure><img loading="lazy" src="https://images.pexels.com/photos/19803485/pexels-photo-19803485.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Świeże cynamonki w witrynie"></figure>
+        <figure><img loading="lazy" src="https://images.pexels.com/photos/40168907/pexels-photo-40168907.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Jasna sala z dużymi oknami"></figure>
+        <figure><img loading="lazy" src="https://images.pexels.com/photos/12096080/pexels-photo-12096080.jpeg?auto=compress&cs=tinysrgb&w=700" alt="Dwie kawy z latte art"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="rezerwacja" class="section">
     <div class="wrap two">
       <div>
+        <p class="kicker">Online</p>
         <h2>Zarezerwuj stolik</h2>
         <p>Wizyta trwa do 90 minut. Wybierz dzień i liczbę osób, a pokażemy wolne godziny. Dla grup powyżej 8 osób zadzwoń do nas.</p>
         <ol class="steps"><li>Dzień i liczba osób</li><li>Godzina</li><li>Twoje dane</li></ol>
+        <figure class="side-photo"><img loading="lazy" src="https://images.pexels.com/photos/8890516/pexels-photo-8890516.jpeg?auto=compress&cs=tinysrgb&w=900" alt="Stolik przygotowany dla gości"></figure>
       </div>
       <div class="card">
         <form id="bookForm" novalidate>
@@ -106,6 +110,8 @@
             </div>
             <label>E-mail<input name="email" type="email" required autocomplete="email"></label>
             <label>Uwagi <small>(opcjonalnie)</small><textarea name="note" maxlength="300" rows="2" placeholder="np. krzesełko dla dziecka"></textarea></label>
+            <label class="consent"><input type="checkbox" name="consent" required>
+              <span>Zgadzam się na przetwarzanie moich danych w celu obsługi rezerwacji. <a href="privacy.html" target="_blank">Polityka prywatności</a>. Dane usuwamy 30 dni po wizycie.</span></label>
             <button class="btn btn-block" id="bookBtn">Rezerwuję</button>
           </div>
           <p id="bookMsg" class="msg" role="status"></p>
@@ -114,11 +120,12 @@
     </div>
   </section>
 
-  <section id="moja" class="section">
+  <section id="moja" class="section section-alt">
     <div class="wrap two">
       <div>
+        <p class="kicker">Twoje dane</p>
         <h2>Moja rezerwacja</h2>
-        <p>Podaj kod z potwierdzenia i e-mail, żeby sprawdzić lub odwołać rezerwację.</p>
+        <p>Podaj kod z potwierdzenia i e-mail, żeby sprawdzić, odwołać rezerwację albo całkowicie usunąć swoje dane.</p>
       </div>
       <div class="card">
         <form id="findForm" novalidate>
@@ -133,9 +140,10 @@
     </div>
   </section>
 
-  <section id="kontakt" class="section section-alt">
+  <section id="kontakt" class="section">
     <div class="wrap two">
       <div>
+        <p class="kicker">Odwiedź nas</p>
         <h2>Kontakt i godziny</h2>
         <p class="addr">Okolice Mostu Tumskiego, Wrocław</p>
         <table class="hours" id="hours"></table>
@@ -147,9 +155,9 @@
 </main>
 
 <footer class="foot">
-  <div class="wrap">
+  <div class="wrap foot-in">
     <p><b>Ziarno na Moście</b> to fikcyjna kawiarnia: projekt portfolio Oleksandra Andreichenko. Rezerwacje są zapisywane w bazie demonstracyjnej.</p>
-    <p><a href="/docs">Dokumentacja API</a> · <a href="https://github.com/nezikl481-lab">GitHub</a></p>
+    <p><a href="privacy.html">Polityka prywatności</a> · <a href="admin.html">Panel obsługi</a> · <a href="/docs">Dokumentacja API</a> · <a href="https://github.com/nezikl481-lab/cafe-reservations">GitHub</a> · Zdjęcia: <a href="https://www.pexels.com/license/">Pexels</a></p>
   </div>
 </footer>
 

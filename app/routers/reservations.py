@@ -2,12 +2,12 @@ import secrets
 from datetime import date, datetime, timedelta
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query, status
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, status
 from sqlmodel import Session, select
 
-from app import booking
-from app.database import ADMIN_TOKEN, get_session
-from app.models import CafeTable, Reservation
+from app import booking, privacy
+from app.database import get_session
+from app.models import CafeTable, Reservation, ReservationStatus
 from app.schemas import ReservationCreate, ReservationOut, SlotsOut
 
 router = APIRouter(prefix="/api", tags=["reservations"])
@@ -16,8 +16,8 @@ SessionDep = Annotated[Session, Depends(get_session)]
 
 def to_out(r: Reservation, table: CafeTable) -> ReservationOut:
     return ReservationOut(
-        code=r.code, day=r.day, start=r.start, end=r.end, guests=r.guests,
-        name=r.name, table=table.label, area=table.area, cancelled=r.cancelled,
+        code=r.code, day=r.day, start=r.start, end=r.end, guests=r.guests, name=r.name,
+        table=table.label, area=table.area, status=r.status, cancelled=r.cancelled,
     )
 
 
@@ -53,7 +53,8 @@ def get_slots(session: SessionDep, day: date, guests: Annotated[int, Query(ge=1,
 
 
 @router.post("/reservations", response_model=ReservationOut, status_code=status.HTTP_201_CREATED)
-def create_reservation(data: ReservationCreate, session: SessionDep):
+def create_reservation(data: ReservationCreate, session: SessionDep, request: Request):
+    privacy.booking_limiter.check(request)
     check_day(data.day)
     start = data.start.replace(second=0, microsecond=0)
     if start not in booking.slots_for(data.day):
@@ -80,35 +81,31 @@ def create_reservation(data: ReservationCreate, session: SessionDep):
 def get_by_code(session: Session, code: str, email: str) -> Reservation:
     """Code + e-mail together work like a simple password for the guest."""
     r = session.exec(select(Reservation).where(Reservation.code == code.upper())).first()
-    if r is None or r.email.lower() != email.lower():
+    if r is None or r.anonymized or r.email.lower() != email.lower():
         raise HTTPException(404, "Reservation not found")
     return r
 
 
 @router.get("/reservations/{code}", response_model=ReservationOut)
-def find_reservation(code: str, email: str, session: SessionDep):
+def find_reservation(code: str, email: str, session: SessionDep, request: Request):
+    privacy.lookup_limiter.check(request)
     r = get_by_code(session, code, email)
     return to_out(r, session.get(CafeTable, r.table_id))
 
 
 @router.post("/reservations/{code}/cancel", response_model=ReservationOut)
-def cancel_reservation(code: str, email: str, session: SessionDep):
+def cancel_reservation(code: str, email: str, session: SessionDep, request: Request):
+    privacy.lookup_limiter.check(request)
     r = get_by_code(session, code, email)
-    r.cancelled = True
+    r.status = ReservationStatus.cancelled
     session.add(r)
     session.commit()
     return to_out(r, session.get(CafeTable, r.table_id))
 
 
-@router.get("/admin/reservations", response_model=list[ReservationOut], tags=["admin"])
-def day_plan(day: date, session: SessionDep, x_admin_token: Annotated[str | None, Header()] = None):
-    """Reservation list for the staff. Token in the 'X-Admin-Token' header."""
-    if not x_admin_token or not secrets.compare_digest(x_admin_token, ADMIN_TOKEN):
-        raise HTTPException(401, "Invalid token")
-    rows = session.exec(
-        select(Reservation, CafeTable)
-        .join(CafeTable)
-        .where(Reservation.day == day)
-        .order_by(Reservation.start)
-    ).all()
-    return [to_out(r, t) for r, t in rows]
+@router.delete("/reservations/{code}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_my_data(code: str, email: str, session: SessionDep, request: Request):
+    """Right to erasure: the guest removes the reservation and all their data."""
+    privacy.lookup_limiter.check(request)
+    session.delete(get_by_code(session, code, email))
+    session.commit()

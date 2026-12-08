@@ -1,0 +1,51 @@
+.admin main { padding: 28px 0 60px; }
+.muted { color: var(--muted); }
+.login { max-width: 440px; margin: 40px auto; }
+.login h1 { font-size: 30px; margin: 0 0 6px; }
+.login form { display: flex; gap: 10px; margin-top: 14px; }
+.admin-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+.admin-tabs button { padding: 9px 16px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font: 600 14px Inter, sans-serif; cursor: pointer; }
+.admin-tabs button[aria-selected="true"] { background: var(--brown); color: #fff; border-color: var(--brown); }
+.admin-tabs .logout { margin-left: auto; }
+.bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+.bar input { width: auto; }
+
+/* timeline: one row per table, reservations as blocks positioned by time */
+.timeline { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 12px; overflow-x: auto; }
+.tl-row { display: grid; grid-template-columns: 110px 1fr; align-items: center; min-width: 640px; height: 38px; border-bottom: 1px dashed var(--line); }
+.tl-row:last-child { border-bottom: 0; }
+.tl-row b { font-size: 13px; }
+.tl-track { position: relative; height: 28px; background: repeating-linear-gradient(90deg, #faf4ea 0 calc(100% / var(--slots)), #fff calc(100% / var(--slots)) calc(200% / var(--slots))); border-radius: 6px; }
+.tl-block { position: absolute; top: 2px; bottom: 2px; border-radius: 6px; padding: 0 6px; font-size: 12px; line-height: 24px; color: #fff; overflow: hidden; white-space: nowrap; background: var(--brown); }
+.tl-block.arrived { background: var(--green); }
+.tl-block.no_show { background: #b42318; }
+.tl-block.cancelled { background: #c9bfb2; text-decoration: line-through; }
+.tl-axis { display: grid; grid-template-columns: 110px 1fr; min-width: 640px; font-size: 11px; color: var(--muted); }
+.tl-axis div { display: flex; justify-content: space-between; }
+
+.plan-list { display: grid; gap: 10px; margin-top: 16px; }
+.res { display: grid; grid-template-columns: 90px 1fr auto; gap: 12px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+.res .time { font: 700 18px Fraunces, serif; }
+.res small { color: var(--muted); display: block; }
+.res select { width: auto; }
+.res.cancelled { opacity: .55; }
+
+.kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+.kpi { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px; }
+.kpi b { display: block; font: 700 26px Fraunces, serif; }
+.kpi span { color: var(--muted); font-size: 13px; }
+.bars { display: flex; align-items: flex-end; gap: 6px; height: 180px; background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 14px 12px 26px; }
+.bars.small { height: 140px; }
+.bars .b { flex: 1; position: relative; background: var(--accent); border-radius: 6px 6px 0 0; min-height: 2px; }
+.bars .b span { position: absolute; bottom: -20px; left: 50%; transform: translateX(-50%); font-size: 11px; color: var(--muted); white-space: nowrap; }
+.bars .b em { position: absolute; top: -18px; left: 50%; transform: translateX(-50%); font-style: normal; font-size: 11px; font-weight: 600; }
+
+.menu-admin { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.m-row { display: grid; grid-template-columns: 64px 1fr; gap: 12px; align-items: center; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 10px; }
+.m-row img { width: 64px; height: 64px; object-fit: cover; border-radius: 10px; }
+.m-row .ctl { display: flex; gap: 8px; align-items: center; margin-top: 6px; }
+.m-row input[type=number] { width: 90px; padding: 6px 8px; }
+.m-row.off { opacity: .5; }
+.m-row label { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 13px; }
+.m-row label input { width: auto; margin: 0; }
+@media (max-width: 700px) { .kpis { grid-template-columns: 1fr 1fr; } .res { grid-template-columns: 70px 1fr; } .res select { grid-column: span 2; } }

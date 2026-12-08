@@ -16,3 +16,11 @@ from app.main import app  # noqa: E402
 def client():
     with TestClient(app) as c:
         yield c
+
+
+@pytest.fixture(autouse=True)
+def reset_limits():
+    """Rate limits are kept in memory; start every test with a clean counter."""
+    from app import privacy
+    privacy.booking_limiter.hits.clear()
+    privacy.lookup_limiter.hits.clear()

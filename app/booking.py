@@ -12,7 +12,7 @@ from zoneinfo import ZoneInfo
 
 from sqlmodel import Session, select
 
-from app.models import CafeTable, Reservation
+from app.models import CafeTable, Reservation, ReservationStatus
 
 # Servers usually run in UTC. The café is in Wrocław, so "now" must be Polish time.
 TZ = ZoneInfo("Europe/Warsaw")
@@ -58,7 +58,7 @@ def overlaps(a_start: time, a_end: time, b_start: time, b_end: time) -> bool:
 
 def busy_table_ids(session: Session, day: date, start: time, end: time) -> set[int]:
     reservations = session.exec(
-        select(Reservation).where(Reservation.day == day, Reservation.cancelled == False)  # noqa: E712
+        select(Reservation).where(Reservation.day == day, Reservation.status != ReservationStatus.cancelled)
     ).all()
     return {r.table_id for r in reservations if overlaps(start, end, r.start, r.end)}
 

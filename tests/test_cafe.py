@@ -56,6 +56,7 @@ def test_slots_endpoint(client):
 def book(client, day, start="10:00", guests=2, email="ola@example.com"):
     return client.post("/api/reservations", json={
         "day": day.isoformat(), "start": start, "guests": guests, "name": "Ola Test", "email": email,
+        "consent": True,
     })
 
 
@@ -108,3 +109,73 @@ def test_admin_needs_token(client):
 def test_frontend_is_served(client):
     r = client.get("/")
     assert r.status_code == 200 and "Ziarno na Moście" in r.text
+
+
+ADMIN = {"X-Admin-Token": "test-token"}
+
+
+def test_consent_is_required(client):
+    day = next_weekday(1)
+    r = client.post("/api/reservations", json={
+        "day": day.isoformat(), "start": "10:00", "guests": 2, "name": "Ola", "email": "o@example.com",
+    })
+    assert r.status_code == 422
+    r = client.post("/api/reservations", json={
+        "day": day.isoformat(), "start": "10:00", "guests": 2, "name": "Ola", "email": "o@example.com", "consent": False,
+    })
+    assert r.status_code == 422
+
+
+def test_guest_can_delete_their_data(client):
+    code = book(client, next_weekday(1), "14:00", email="del@example.com").json()["code"]
+    assert client.delete(f"/api/reservations/{code}", params={"email": "del@example.com"}).status_code == 204
+    assert client.get(f"/api/reservations/{code}", params={"email": "del@example.com"}).status_code == 404
+
+
+def test_menu_has_photos(client):
+    items = client.get("/api/menu").json()
+    assert all(i["image_url"].startswith("https://images.pexels.com/") for i in items)
+
+
+def test_staff_hides_item_and_changes_price(client):
+    item = client.get("/api/admin/menu", headers=ADMIN).json()[0]
+    r = client.patch(f"/api/admin/menu/{item['id']}", json={"available": False, "price": 10.5}, headers=ADMIN)
+    assert r.status_code == 200 and r.json()["price"] == 10.5
+    assert item["id"] not in [i["id"] for i in client.get("/api/menu").json()]
+    client.patch(f"/api/admin/menu/{item['id']}", json={"available": True}, headers=ADMIN)
+
+
+def test_staff_marks_guest_and_stats(client):
+    day = next_weekday(5)
+    a = book(client, day, "10:00", email="a@example.com").json()["code"]
+    b = book(client, day, "11:00", email="b@example.com").json()["code"]
+    assert client.patch(f"/api/admin/reservations/{a}", json={"status": "arrived"}, headers=ADMIN).json()["status"] == "arrived"
+    client.patch(f"/api/admin/reservations/{b}", json={"status": "no_show"}, headers=ADMIN)
+    plan = client.get("/api/admin/reservations", params={"day": day.isoformat()}, headers=ADMIN).json()
+    assert {p["code"] for p in plan} >= {a, b} and all("email" in p for p in plan)
+    stats = client.get("/api/admin/stats", params={"days": 14}, headers=ADMIN).json()
+    assert stats["no_show_rate"] > 0 and "10:00" in stats["popular_hours"]
+
+
+def test_old_personal_data_is_anonymized(client):
+    from datetime import time as dtime
+    from sqlmodel import Session, select
+    from app.database import engine
+    from app.models import Reservation
+    from app.privacy import anonymize_old_reservations
+    with Session(engine) as s:
+        s.add(Reservation(code="OLD001", table_id=1, day=date.today() - timedelta(days=40), start=dtime(10),
+                          end=dtime(11, 30), guests=2, name="Jan Kowalski", email="jan@example.com", phone="123"))
+        s.commit()
+        assert anonymize_old_reservations(s) >= 1
+        old = s.exec(select(Reservation).where(Reservation.code == "OLD001")).one()
+        assert old.name == "—" and old.phone is None and old.anonymized
+
+
+def test_booking_rate_limit(client):
+    from app import privacy
+    privacy.booking_limiter.hits.clear()
+    day = next_weekday(6)
+    codes = [book(client, day, t, email=f"r{i}@example.com").status_code
+             for i, t in enumerate(["10:00", "10:30", "11:00", "11:30", "12:00", "12:30"])]
+    assert codes[:5] == [201] * 5 and codes[5] == 429
