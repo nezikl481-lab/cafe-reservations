@@ -59,5 +59,5 @@ class RateLimiter:
         q.append(now)
 
 
-booking_limiter = RateLimiter(limit=5, window=600)     # 5 new bookings per 10 minutes
-lookup_limiter = RateLimiter(limit=20, window=60)      # 20 code lookups per minute
+booking_limiter = RateLimiter(limit=5, window=600)  # 5 new bookings per 10 minutes
+lookup_limiter = RateLimiter(limit=20, window=60)  # 20 code lookups per minute

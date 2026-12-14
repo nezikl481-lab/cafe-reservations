@@ -16,8 +16,16 @@ SessionDep = Annotated[Session, Depends(get_session)]
 
 def to_out(r: Reservation, table: CafeTable) -> ReservationOut:
     return ReservationOut(
-        code=r.code, day=r.day, start=r.start, end=r.end, guests=r.guests, name=r.name,
-        table=table.label, area=table.area, status=r.status, cancelled=r.cancelled,
+        code=r.code,
+        day=r.day,
+        start=r.start,
+        end=r.end,
+        guests=r.guests,
+        name=r.name,
+        table=table.label,
+        area=table.area,
+        status=r.status,
+        cancelled=r.cancelled,
     )
 
 
@@ -49,7 +57,9 @@ def opening_hours():
 def get_slots(session: SessionDep, day: date, guests: Annotated[int, Query(ge=1, le=8)] = 2):
     check_day(day)
     slots = booking.free_slots(session, day, guests)
-    return SlotsOut(day=day, guests=guests, open=bool(booking.slots_for(day)), slots=[s.strftime("%H:%M") for s in slots])
+    return SlotsOut(
+        day=day, guests=guests, open=bool(booking.slots_for(day)), slots=[s.strftime("%H:%M") for s in slots]
+    )
 
 
 @router.post("/reservations", response_model=ReservationOut, status_code=status.HTTP_201_CREATED)
@@ -68,9 +78,16 @@ def create_reservation(data: ReservationCreate, session: SessionDep, request: Re
         raise HTTPException(409, "No free table for this time. Please choose another slot.")
 
     r = Reservation(
-        code=new_code(session), table_id=table.id, day=data.day, start=start,
-        end=booking.add(start, booking.VISIT), guests=data.guests, name=data.name,
-        email=data.email, phone=data.phone, note=data.note,
+        code=new_code(session),
+        table_id=table.id,
+        day=data.day,
+        start=start,
+        end=booking.add(start, booking.VISIT),
+        guests=data.guests,
+        name=data.name,
+        email=data.email,
+        phone=data.phone,
+        note=data.note,
     )
     session.add(r)
     session.commit()

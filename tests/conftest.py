@@ -22,5 +22,6 @@ def client():
 def reset_limits():
     """Rate limits are kept in memory; start every test with a clean counter."""
     from app import privacy
+
     privacy.booking_limiter.hits.clear()
     privacy.lookup_limiter.hits.clear()

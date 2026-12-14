@@ -18,7 +18,7 @@ async def lifespan(app: FastAPI):
     create_tables()
     with Session(engine) as session:
         seed(session)
-        anonymize_old_reservations(session)   # privacy clean-up on every start
+        anonymize_old_reservations(session)  # privacy clean-up on every start
     yield
 
 
@@ -34,8 +34,8 @@ app = FastAPI(
 async def security_headers(request: Request, call_next):
     """Basic security headers for every response."""
     response = await call_next(request)
-    response.headers["X-Content-Type-Options"] = "nosniff"        # browser must trust the Content-Type
-    response.headers["X-Frame-Options"] = "DENY"                  # nobody can put the site in an iframe
+    response.headers["X-Content-Type-Options"] = "nosniff"  # browser must trust the Content-Type
+    response.headers["X-Frame-Options"] = "DENY"  # nobody can put the site in an iframe
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
     response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
     return response

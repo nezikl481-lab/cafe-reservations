@@ -25,6 +25,7 @@ class MenuItemAdminOut(MenuItemOut):
 
 class MenuItemUpdate(BaseModel):
     """Staff can change the price or hide an item (e.g. 'sold out today')."""
+
     price: float | None = Field(default=None, gt=0, le=500)
     available: bool | None = None
 
@@ -33,7 +34,7 @@ class SlotsOut(BaseModel):
     day: date
     guests: int
     open: bool
-    slots: list[str]   # "HH:MM"
+    slots: list[str]  # "HH:MM"
 
 
 class ReservationCreate(BaseModel):
@@ -76,10 +77,10 @@ class DayStats(BaseModel):
     day: date
     reservations: int
     guests: int
-    occupancy: float      # booked table-slots / all table-slots of the day, 0..1
+    occupancy: float  # booked table-slots / all table-slots of the day, 0..1
 
 
 class StatsOut(BaseModel):
     days: list[DayStats]
-    popular_hours: dict[str, int]   # "HH:00" -> reservations starting in that hour
-    no_show_rate: float             # no_show / (arrived + no_show)
+    popular_hours: dict[str, int]  # "HH:00" -> reservations starting in that hour
+    no_show_rate: float  # no_show / (arrived + no_show)

@@ -13,7 +13,12 @@ from app import booking, privacy
 from app.database import ADMIN_TOKEN, get_session
 from app.models import CafeTable, MenuItem, Reservation, ReservationStatus
 from app.schemas import (
-    DayStats, MenuItemAdminOut, MenuItemUpdate, ReservationAdminOut, StatsOut, StatusUpdate,
+    DayStats,
+    MenuItemAdminOut,
+    MenuItemUpdate,
+    ReservationAdminOut,
+    StatsOut,
+    StatusUpdate,
 )
 
 
@@ -29,9 +34,19 @@ SessionDep = Annotated[Session, Depends(get_session)]
 
 def admin_out(r: Reservation, t: CafeTable) -> ReservationAdminOut:
     return ReservationAdminOut(
-        code=r.code, day=r.day, start=r.start, end=r.end, guests=r.guests, name=r.name,
-        table=t.label, area=t.area, status=r.status, cancelled=r.cancelled,
-        email=r.email, phone=r.phone, note=r.note,
+        code=r.code,
+        day=r.day,
+        start=r.start,
+        end=r.end,
+        guests=r.guests,
+        name=r.name,
+        table=t.label,
+        area=t.area,
+        status=r.status,
+        cancelled=r.cancelled,
+        email=r.email,
+        phone=r.phone,
+        note=r.note,
     )
 
 
@@ -43,8 +58,10 @@ def check_token():
 
 @router.get("/tables")
 def tables(session: SessionDep):
-    return [{"label": t.label, "seats": t.seats, "area": t.area}
-            for t in session.exec(select(CafeTable).order_by(CafeTable.seats, CafeTable.id)).all()]
+    return [
+        {"label": t.label, "seats": t.seats, "area": t.area}
+        for t in session.exec(select(CafeTable).order_by(CafeTable.seats, CafeTable.id)).all()
+    ]
 
 
 @router.get("/reservations", response_model=list[ReservationAdminOut])
@@ -98,8 +115,14 @@ def stats(session: SessionDep, days: Annotated[int, Query(ge=1, le=31)] = 7):
         # each visit takes 3 half-hour steps (90 min) of one table
         capacity = tables * len(booking.slots_for(d)) or 1
         used = len(rows) * (booking.VISIT // booking.STEP)
-        result.append(DayStats(day=d, reservations=len(rows), guests=sum(r.guests for r in rows),
-                               occupancy=round(min(used / capacity, 1.0), 3)))
+        result.append(
+            DayStats(
+                day=d,
+                reservations=len(rows),
+                guests=sum(r.guests for r in rows),
+                occupancy=round(min(used / capacity, 1.0), 3),
+            )
+        )
 
     all_rows = session.exec(select(Reservation).where(Reservation.status != ReservationStatus.cancelled)).all()
     hours = Counter(f"{r.start.hour:02d}:00" for r in all_rows)
