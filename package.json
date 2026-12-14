@@ -1,0 +1,14 @@
+{
+  "name": "cafe-reservations-frontend",
+  "private": true,
+  "description": "TypeScript sources of the cafe website (ts/) compiled to frontend/js/",
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc --watch",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}

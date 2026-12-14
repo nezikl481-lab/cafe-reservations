@@ -8,7 +8,7 @@ _Free hosting on Render: after a pause the first request can take ~30 seconds wh
 
 Full-stack website for a **fictional** specialty café in Wrocław: an interactive menu and **online table booking**.
 
-**Frontend:** HTML, CSS, vanilla JavaScript · **Backend:** Python, FastAPI, SQLModel, SQLite
+**Frontend:** HTML, CSS, **TypeScript** (strict mode, no framework) · **Backend:** Python, FastAPI, SQLModel, SQLite
 
 ## Features
 
@@ -80,6 +80,28 @@ app/
 frontend/
   index.html  css/style.css  js/app.js
 tests/
+```
+
+## TypeScript
+
+The browser code is written in **TypeScript** (`ts/`) and compiled to plain ES modules in `frontend/js/`:
+
+```
+ts/types.ts   shapes of the API responses (MenuItem, Reservation, Stats...)
+ts/dom.ts     typed helpers: $(), esc(), isoDate(), error messages
+ts/app.ts     guest page: menu, booking, find / cancel / delete
+ts/admin.ts   staff panel: day plan, statistics, menu
+```
+
+- `strict` + `noUncheckedIndexedAccess`: no implicit `any`, every possibly-missing value is checked
+- `api<T>()` is generic: `api<Reservation>(...)` returns a typed reservation, so a typo in a field name is a compile error
+- the compiled JS is committed, because the Python hosting has no Node.js; CI fails if it is out of date
+
+```bash
+npm install
+npm run build      # ts/ -> frontend/js/
+npm run watch      # rebuild on every save
+npm run typecheck  # only check types
 ```
 
 ## Run locally
